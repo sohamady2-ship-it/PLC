@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monglish PLC Communities 2026/2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:       #0B2B5C;
+    --orange:     #F77C1C;
+    --navy-dark:  #071d40;
+    --navy-mid:   #163670;
+    --orange-light: #fde8d0;
+    --cream:      #f8f6f2;
+    --white:      #ffffff;
+    --text:       #1a1a2e;
+    --muted:      #5a6a84;
+    --border:     #dde3ed;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .header-stripe { height: 5px; background: var(--orange); }
+  header {
+    background: var(--navy-dark);
+    position: relative;
+    overflow: hidden;
+  }
+  .header-accent {
+    position: absolute; top: 0; right: 0;
+    width: 420px; height: 100%;
+    background: linear-gradient(135deg, transparent 40%, var(--navy-mid) 100%);
+    pointer-events: none;
+  }
+  .header-inner {
+    max-width: 1200px; margin: 0 auto;
+    padding: 36px 40px 32px;
+    display: flex; align-items: center; gap: 28px;
+    position: relative; z-index: 1;
+  }
+  .logo-badge {
+    width: 64px; height: 64px;
+    background: var(--orange); border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; font-weight: 700; color: var(--white); letter-spacing: -1px;
+  }
+  .header-text .eyebrow {
+    font-size: 11px; font-weight: 600; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--orange); margin-bottom: 6px;
+  }
+  .header-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px; font-weight: 700; color: var(--white); line-height: 1.15;
+  }
+  .header-text .sub {
+    margin-top: 6px; font-size: 13.5px;
+    color: rgba(255,255,255,0.55); font-weight: 400;
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar { background: var(--white); border-bottom: 1px solid var(--border); }
+  .stats-bar-inner {
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 40px; display: flex; gap: 0;
+  }
+  .stat {
+    padding: 18px 36px 18px 0; margin-right: 36px;
+    border-right: 1px solid var(--border);
+    display: flex; align-items: baseline; gap: 8px;
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-size: 26px; font-weight: 700;
+    color: var(--navy); font-family: 'Playfair Display', serif;
+  }
+  .stat-label { font-size: 12px; color: var(--muted); font-weight: 500; letter-spacing: 0.3px; }
+
+  /* ── CONTROLS ── */
+  .controls-bar {
+    max-width: 1200px; margin: 0 auto;
+    padding: 28px 40px 0;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .toggle-all-btn {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.5px;
+    color: var(--navy); background: var(--white);
+    border: 1px solid var(--border); border-radius: 20px;
+    padding: 7px 18px; cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .toggle-all-btn:hover { background: var(--orange-light); border-color: var(--orange); color: var(--orange); }
+  .toggle-all-btn svg { transition: transform 0.3s; }
+  .toggle-all-btn.all-open svg { transform: rotate(180deg); }
+
+  /* ── MAIN GRID ── */
+  main {
+    max-width: 1200px; margin: 0 auto;
+    padding: 20px 40px 64px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--white);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+    display: flex; flex-direction: column;
+  }
+  .card:hover { box-shadow: 0 8px 32px rgba(11,43,92,0.10); transform: translateY(-2px); }
+
+  /* Card trigger (always visible) */
+  .card-trigger {
+    padding: 20px 22px 16px;
+    background: var(--navy);
+    cursor: pointer;
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 10px;
+    user-select: none;
+    position: relative;
+  }
+  .card-trigger.alt { background: var(--navy-mid); }
+  .card-trigger-left { flex: 1; }
+  .card-number {
+    font-size: 10px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--orange); margin-bottom: 5px;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px; font-weight: 700; color: var(--white); line-height: 1.2;
+  }
+  .card-accent { width: 28px; height: 3px; background: var(--orange); border-radius: 2px; margin-top: 9px; }
+
+  /* Lead preview (always visible inside trigger) */
+  .lead-preview {
+    display: flex; align-items: center; gap: 8px; margin-top: 12px;
+  }
+  .lead-avatar-sm {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(247,124,28,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; color: var(--orange);
+    border: 1.5px solid var(--orange); flex-shrink: 0;
+  }
+  .lead-preview-name { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.85); }
+
+  /* Arrow */
+  .arrow-wrap {
+    display: flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    flex-shrink: 0; margin-top: 4px;
+    transition: background 0.2s;
+  }
+  .card-trigger:hover .arrow-wrap { background: rgba(247,124,28,0.35); }
+  .arrow-icon {
+    width: 14px; height: 14px;
+    fill: none; stroke: rgba(255,255,255,0.85); stroke-width: 2.2;
+    stroke-linecap: round; stroke-linejoin: round;
+    transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+  .card.open .arrow-icon { transform: rotate(180deg); }
+
+  /* Collapsible body */
+  .card-body-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.38s cubic-bezier(0.4,0,0.2,1);
+  }
+  .card.open .card-body-wrap { grid-template-rows: 1fr; }
+  .card-body-inner { overflow: hidden; }
+
+  .card-body {
+    padding: 18px 22px 20px;
+    display: flex; flex-direction: column; gap: 16px;
+    border-top: 2px solid var(--orange);
+  }
+
+  /* Members */
+  .section-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 1.8px;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 7px;
+  }
+  .members-wrap { display: flex; flex-wrap: wrap; gap: 5px; }
+  .member-tag {
+    font-size: 11.5px; font-weight: 500; color: var(--navy);
+    background: #eef1f8; border-radius: 20px;
+    padding: 3px 10px; border: 1px solid #dce3f0;
+  }
+  .member-tag.part { background: #fff5ee; border-color: #fcd7b4; color: #a8520a; }
+
+  /* Topics */
+  .topics-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .topics-list li {
+    display: flex; gap: 8px; align-items: flex-start;
+    font-size: 12.5px; color: var(--text); line-height: 1.45;
+  }
+  .topic-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--orange); flex-shrink: 0; margin-top: 5px;
+  }
+
+  /* Count badge */
+  .count-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; color: var(--white);
+    background: rgba(255,255,255,0.18); border-radius: 10px;
+    padding: 1px 7px; margin-left: 7px; vertical-align: middle;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center; padding: 26px 40px;
+    background: var(--navy-dark);
+    color: rgba(255,255,255,0.4); font-size: 12px; letter-spacing: 0.3px;
+  }
+  footer span { color: var(--orange); font-weight: 600; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 960px) {
+    .grid { grid-template-columns: repeat(2,1fr); }
+    .header-inner, main, .controls-bar { padding-left: 20px; padding-right: 20px; }
+    .stats-bar-inner { padding: 0 20px; flex-wrap: wrap; }
+  }
+  @media (max-width: 580px) {
+    .grid { grid-template-columns: 1fr; }
+    .header-text h1 { font-size: 22px; }
+    .stat { padding: 14px 20px 14px 0; margin-right: 20px; }
+    .stat-num { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header-stripe"></div>
+<header>
+  <div class="header-accent"></div>
+  <div class="header-inner">
+    <div class="logo-badge">M</div>
+    <div class="header-text">
+      <div class="eyebrow">Monglish International Academy</div>
+      <h1>Professional Learning Communities<br>2026 / 2027</h1>
+      <div class="sub">Annual CPD Plan · Six Communities · Collaborative Practitioner Development</div>
+    </div>
+  </div>
+</header>
+
+<div class="stats-bar">
+  <div class="stats-bar-inner">
+    <div class="stat"><span class="stat-num">6</span><span class="stat-label">Communities</span></div>
+    <div class="stat"><span class="stat-num">6</span><span class="stat-label">Lead Teachers</span></div>
+    <div class="stat"><span class="stat-num">40+</span><span class="stat-label">Staff Members</span></div>
+    <div class="stat"><span class="stat-num">48</span><span class="stat-label">CPD Topics</span></div>
+  </div>
+</div>
+
+<div class="controls-bar">
+  <div class="section-title">Active Communities</div>
+  <button class="toggle-all-btn" id="toggleAllBtn" onclick="toggleAll()">
+    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,4 6,8 10,4"/></svg>
+    Expand All
+  </button>
+</div>
+
+<main>
+  <div class="grid" id="cardGrid">
+
+    <!-- C01: Oracy & Speaking -->
+    <div class="card" id="card1">
+      <div class="card-trigger" onclick="toggleCard('card1')">
+        <div class="card-trigger-left">
+          <div class="card-number">Community 01</div>
+          <div class="card-title">Oracy &amp; Speaking</div>
+          <div class="card-accent"></div>
+          <div class="lead-preview">
+            <div class="lead-avatar-sm">ME</div>
+            <div class="lead-preview-name">Mr. Moyasser Elgendy</div>
+          </div>
+        </div>
+        <div class="arrow-wrap">
+          <svg class="arrow-icon" viewBox="0 0 14 14"><polyline points="2,4 7,9 12,4"/></svg>
+        </div>
+      </div>
+      <div class="card-body-wrap">
+        <div class="card-body-inner">
+          <div class="card-body">
+            <div>
+              <div class="section-label">Members <span class="count-badge" style="background:var(--navy);color:var(--orange)">10</span></div>
+              <div class="members-wrap">
+                <span class="member-tag">Sara Emad</span>
+                <span class="member-tag">Salma Shukry</span>
+                <span class="member-tag">Moyasser Elgendy</span>
+                <span class="member-tag">Tasneem El Qady</span>
+                <span class="member-tag">Esraa Abdulazeem</span>
+                <span class="member-tag">Hajar Fathi</span>
+                <span class="member-tag">Kate</span>
+                <span class="member-tag">Nour Hisham</span>
+                <span class="member-tag">Reem Abdulwahab</span>
+                <span class="member-tag">Nada Hussam</span>
+              </div>
+            </div>
+            <div>
+              <div class="section-label">Topics <span class="count-badge" style="background:var(--navy);color:var(--orange)">8</span></div>
+              <ul class="topics-list">
+                <li><span class="topic-dot"></span>Debate, role-play, and real-life speaking tasks</li>
+                <li><span class="topic-dot"></span>Fluency vs. accuracy in speaking lessons</li>
+                <li><span class="topic-dot"></span>Stop Telling, Start Eliciting — reducing TTT &amp; maximising student output</li>
+                <li><span class="topic-dot"></span>Pronunciation in the Classroom — modelling, drilling &amp; correction</li>
+                <li><span class="topic-dot"></span>Cambridge-style speaking practice</li>
+                <li><span class="topic-dot"></span>Giving feedback on speaking without killing confidence</li>
+                <li><span class="topic-dot"></span>Storytelling and presentation skills</li>
+                <li><span class="topic-dot"></span>Energy, Presence &amp; Voice — teaching with impact online</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- C02: Digital Pedagogy & AI -->
+    <div class="card" id="card2">
+      <div class="card-trigger alt" onclick="toggleCard('card2')">
+        <div class="card-trigger-left">
+          <div class="card-number">Community 02</div>
+          <div class="card-title">Digital Pedagogy &amp; AI-Enhanced Learning</div>
+          <div class="card-accent"></div>
+          <div class="lead-preview">
+            <div class="lead-avatar-sm">AW</div>
+            <div class="lead-preview-name">Dr. Abeer Wafa</div>
+          </div>
+        </div>
+        <div class="arrow-wrap">
+          <svg class="arrow-icon" viewBox="0 0 14 14"><polyline points="2,4 7,9 12,4"/></svg>
+        </div>
+      </div>
+      <div class="card-body-wrap">
+        <div class="card-body-inner">
+          <div class="card-body">
+            <div>
+              <div class="section-label">Members <span class="count-badge" style="background:var(--navy-mid);color:var(--orange)">10</span></div>
+              <div class="members-wrap">
+                <span class="member-tag">Mariam Adel</span>
+                <span class="member-tag">Esraa Ehnahass</span>
+                <span class="member-tag part">Hagar Hassan (PT)</span>
+                <span class="member-tag">Mariam Gaber</span>
+                <span class="member-tag">Esraa Mohammed</span>
+                <span class="member-tag">Eslam Essam</span>
+                <span class="member-tag">Ms. Nailah Abdullah</span>
+                <span class="member-tag">Rowan Masoud</span>
+                <span class="member-tag part">Manal (PT)</span>
+                <span class="member-tag">Mohamed Hisham</span>
+              </div>
+            </div>
+            <div>
+              <div class="section-label">Topics <span class="count-badge" style="background:var(--navy-mid);color:var(--orange)">8</span></div>
+              <ul class="topics-list">
+                <li><span class="topic-dot"></span>Meet Claude — Your New Working Partner (All Staff)</li>
+                <li><span class="topic-dot"></span>The Classroom Multiplier</li>
+                <li><span class="topic-dot"></span>Effective use of Power Up Presentation Plus</li>
+                <li><span class="topic-dot"></span>NanoBanana Attack</li>
+                <li><span class="topic-dot"></span>Using digital tools for interaction and checking understanding</li>
+                <li><span class="topic-dot"></span>AI for differentiation and personalised practice</li>
+                <li><span class="topic-dot"></span>AI-supported speaking, writing, and vocabulary tasks (homespark)</li>
+                <li><span class="topic-dot"></span>Avoiding passive screen-based teaching</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- C03: Vocabulary & Grammar -->
+    <div class="card" id="card3">
+      <div class="card-trigger" onclick="toggleCard('card3')">
+        <div class="card-trigger-left">
+          <div class="card-number">Community 03</div>
+          <div class="card-title">Vocabulary &amp; Grammar</div>
+          <div class="card-accent"></div>
+          <div class="lead-preview">
+            <div class="lead-avatar-sm">HK</div>
+            <div class="lead-preview-name">Heba Khalifa</div>
+          </div>
+        </div>
+        <div class="arrow-wrap">
+          <svg class="arrow-icon" viewBox="0 0 14 14"><polyline points="2,4 7,9 12,4"/></svg>
+        </div>
+      </div>
+      <div class="card-body-wrap">
+        <div class="card-body-inner">
+          <div class="card-body">
+            <div>
+              <div class="section-label">Members <span class="count-badge" style="background:var(--navy);color:var(--orange)">10</span></div>
+              <div class="members-wrap">
+                <span class="member-tag part">Mai Refaat (PT)</span>
+                <span class="member-tag">Omar Gamal</span>
+                <span class="member-tag part">Heba Fouad (PT)</span>
+                <span class="member-tag">Nahed Elnemr</span>
+                <span class="member-tag">Heba Khalifa</span>
+                <span class="member-tag">Hamas Hamza</span>
+                <span class="member-tag">Salma Ehab</span>
+                <span class="member-tag">Salma Hamed</span>
+                <span class="member-tag">Mona Salem</span>
+                <span class="member-tag">Doaa Magdy</span>
+              </div>
+            </div>
+            <div>
+              <div class="section-label">Topics <span class="count-badge" style="background:var(--navy);color:var(--orange)">7</span></div>
+              <ul class="topics-list">
+                <li><span class="topic-dot"></span>Error correction techniques for grammar in spoken and written output</li>
+                <li><span class="topic-dot"></span>Teaching grammar inductively vs. deductively — when and why</li>
+                <li><span class="topic-dot"></span>Concept Checking Questions (CCQs) — design and delivery</li>
+                <li><span class="topic-dot"></span>Vocabulary recycling strategies across lessons and units</li>
+                <li><span class="topic-dot"></span>Lesson Closure &amp; Language Accuracy — recap, grammar, embedded questions</li>
+                <li><span class="topic-dot"></span>Supporting struggling learners with vocabulary acquisition</li>
+                <li><span class="topic-dot"></span>MPF in Practice — teaching vocabulary the right way (Meaning, Pronunciation, Form)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- C04: Listening & Writing -->
+    <div class="card" id="card4">
+      <div class="card-trigger alt" onclick="toggleCard('card4')">
+        <div class="card-trigger-left">
+          <div class="card-number">Community 04</div>
+          <div class="card-title">Listening &amp; Writing</div>
+          <div class="card-accent"></div>
+          <div class="lead-preview">
+            <div class="lead-avatar-sm">SS</div>
+            <div class="lead-preview-name">Shaimaa Samir</div>
+          </div>
+        </div>
+        <div class="arrow-wrap">
+          <svg class="arrow-icon" viewBox="0 0 14 14"><polyline points="2,4 7,9 12,4"/></svg>
+        </div>
+      </div>
+      <div class="card-body-wrap">
+        <div class="card-body-inner">
+          <div class="card-body">
+            <div>
+              <div class="section-label">Members <span class="count-badge" style="background:var(--navy-mid);color:var(--orange)">11</span></div>
+              <div class="members-wrap">
+                <span class="member-tag">Abdulrahman Taha</span>
+                <span class="member-tag">Kholoud Nasr</span>
+                <span class="member-tag">Ohood Ahmed</span>
+                <span class="member-tag">Yousra Ibraheem</span>
+                <span class="member-tag part">Tarneem Atef (PT)</span>
+                <span class="member-tag part">Omnia Kohla (PT)</span>
+                <span class="member-tag">Gilan Ghobashi</span>
+                <span class="member-tag">Hadeer Hashem</span>
+                <span class="member-tag">Yara Magdy</span>
+                <span class="member-tag">Christen Latif</span>
+                <span class="member-tag">Mai Mousa</span>
+              </div>
+            </div>
+            <div>
+              <div class="section-label">Topics <span class="count-badge" style="background:var(--navy-mid);color:var(--orange)">8</span></div>
+              <ul class="topics-list">
+                <li><span class="topic-dot"></span>Scaffolding Listening for Mixed-Level Classes — Pre, while, and post-listening frameworks</li>
+                <li><span class="topic-dot"></span>The Listening-Speaking Connection — dictogloss, shadowing, and listen-and-repeat chains</li>
+                <li><span class="topic-dot"></span>Reading aloud vs. silent reading</li>
+                <li><span class="topic-dot"></span>Teaching reading strategies: prediction, skimming, scanning, inference</li>
+                <li><span class="topic-dot"></span>Process vs. product writing</li>
+                <li><span class="topic-dot"></span>Error correction strategies in writing</li>
+                <li><span class="topic-dot"></span>Writing Clear Instructions — the foundation of every task design</li>
+                <li><span class="topic-dot"></span>Peer review and self-assessment in writing</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- C05: Immersive Learning -->
+    <div class="card" id="card5">
+      <div class="card-trigger" onclick="toggleCard('card5')">
+        <div class="card-trigger-left">
+          <div class="card-number">Community 05</div>
+          <div class="card-title">Immersive Learning</div>
+          <div class="card-accent"></div>
+          <div class="lead-preview">
+            <div class="lead-avatar-sm">HH</div>
+            <div class="lead-preview-name">Hadeer Hashem</div>
+          </div>
+        </div>
+        <div class="arrow-wrap">
+          <svg class="arrow-icon" viewBox="0 0 14 14"><polyline points="2,4 7,9 12,4"/></svg>
+        </div>
+      </div>
+      <div class="card-body-wrap">
+        <div class="card-body-inner">
+          <div class="card-body">
+            <div>
+              <div class="section-label">Members <span class="count-badge" style="background:var(--navy);color:var(--orange)">11</span></div>
+              <div class="members-wrap">
+                <span class="member-tag">Esraa Fahmy</span>
+                <span class="member-tag">Mohamed Amine</span>
+                <span class="member-tag">Shaimaa Samir</span>
+                <span class="member-tag">Ahmed Hussam</span>
+                <span class="member-tag">Nouran Tareq</span>
+                <span class="member-tag">Fatema Negm</span>
+                <span class="member-tag">Omnia Mostafa</span>
+                <span class="member-tag">Radwa Elsayed</span>
+                <span class="member-tag">Mariam Ashraf</span>
+                <span class="member-tag">Mariam Zamzam</span>
+                <span class="member-tag">Maryam Mohsen</span>
+              </div>
+            </div>
+            <div>
+              <div class="section-label">Topics <span class="count-badge" style="background:var(--navy);color:var(--orange)">9</span></div>
+              <ul class="topics-list">
+                <li><span class="topic-dot"></span>Teaching for Understanding ONLINE</li>
+                <li><span class="topic-dot"></span>Thinking Routines ONLINE — 12 essential Project-Zero routines</li>
+                <li><span class="topic-dot"></span>Agency by Design ONLINE — from Learner to MAKER</li>
+                <li><span class="topic-dot"></span>Making Thinking Visible — 20 personalised visible-thinking routines</li>
+                <li><span class="topic-dot"></span>Cultures of Thinking — building a thinking culture in the immersive English classroom</li>
+                <li><span class="topic-dot"></span>Living the Immerse — Monglish philosophy in your classroom</li>
+                <li><span class="topic-dot"></span>Differentiation for mixed-ability groups</li>
+                <li><span class="topic-dot"></span>Building a Positive Online Classroom Culture from Session One</li>
+                <li><span class="topic-dot"></span>Making Activities Count — from fun to purposeful learning</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- C06: Leadership & Dynamics -->
+    <div class="card" id="card6">
+      <div class="card-trigger alt" onclick="toggleCard('card6')">
+        <div class="card-trigger-left">
+          <div class="card-number">Community 06</div>
+          <div class="card-title">Leadership &amp; Dynamics</div>
+          <div class="card-accent"></div>
+          <div class="lead-preview">
+            <div class="lead-avatar-sm">ME</div>
+            <div class="lead-preview-name">Dr. Mohamed Elzayat</div>
+          </div>
+        </div>
+        <div class="arrow-wrap">
+          <svg class="arrow-icon" viewBox="0 0 14 14"><polyline points="2,4 7,9 12,4"/></svg>
+        </div>
+      </div>
+      <div class="card-body-wrap">
+        <div class="card-body-inner">
+          <div class="card-body">
+            <div>
+              <div class="section-label">Members — Coordinators <span class="count-badge" style="background:var(--navy-mid);color:var(--orange)">7</span></div>
+              <div class="members-wrap">
+                <span class="member-tag">Gehad Elsayed</span>
+                <span class="member-tag">Rahma Elsayed</span>
+                <span class="member-tag">Amany Mohamed</span>
+                <span class="member-tag">Mona Al Alem</span>
+                <span class="member-tag">Alaa Mahgoub</span>
+                <span class="member-tag">Kholoud Refaat</span>
+                <span class="member-tag">Sara Magdy</span>
+              </div>
+            </div>
+            <div>
+              <div class="section-label">Topics <span class="count-badge" style="background:var(--navy-mid);color:var(--orange)">9</span></div>
+              <ul class="topics-list">
+                <li><span class="topic-dot"></span>Leadership Dynamics Competences Management</li>
+                <li><span class="topic-dot"></span>Understanding &amp; Using the Observation Rubric</li>
+                <li><span class="topic-dot"></span>Feedback types: directive, developmental, and exploratory</li>
+                <li><span class="topic-dot"></span>The Insight Engine (Coordinators only)</li>
+                <li><span class="topic-dot"></span>Key Performance Indicators — Part 1</li>
+                <li><span class="topic-dot"></span>Key Performance Indicators — Part 2</li>
+                <li><span class="topic-dot"></span>Efficient Organisation Structure</li>
+                <li><span class="topic-dot"></span>Designing &amp; Pricing Educational Products</li>
+                <li><span class="topic-dot"></span>From Spreadsheet to Strategy with Skills (all company)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <strong style="color:rgba(255,255,255,0.7)">Monglish International Academy</strong> &nbsp;·&nbsp;
+  Professional Learning Communities &nbsp;·&nbsp; Academic Year <span>2026 / 2027</span>
+  &nbsp;·&nbsp; Head of EdTech &amp; Instructional Design: <span>Dr. Abeer Wafa</span>
+</footer>
+
+<script>
+  function toggleCard(id) {
+    const card = document.getElementById(id);
+    card.classList.toggle('open');
+    updateToggleAllBtn();
+  }
+
+  function toggleAll() {
+    const cards = document.querySelectorAll('.card');
+    const allOpen = [...cards].every(c => c.classList.contains('open'));
+    cards.forEach(c => allOpen ? c.classList.remove('open') : c.classList.add('open'));
+    updateToggleAllBtn();
+  }
+
+  function updateToggleAllBtn() {
+    const cards = document.querySelectorAll('.card');
+    const btn = document.getElementById('toggleAllBtn');
+    const allOpen = [...cards].every(c => c.classList.contains('open'));
+    if (allOpen) {
+      btn.innerHTML = `<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,8 6,4 10,8"/></svg> Collapse All`;
+      btn.classList.add('all-open');
+    } else {
+      btn.innerHTML = `<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,4 6,8 10,4"/></svg> Expand All`;
+      btn.classList.remove('all-open');
+    }
+  }
+</script>
+</body>
+</html>
